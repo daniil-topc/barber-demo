@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Tokens. Contrast on base surface:
+  light  ink #0A0A0A 19.8:1 · muted #6E6E73 5.1:1
+  dark   ink #F5F5F7 19.3:1 · muted #A1A1A6 7.9:1
+*/
+@theme {
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-raised: #ebebef;
+  --color-ink: #0a0a0a;
+  --color-muted: #6e6e73;
+  --color-line: #e5e5ea;
+  --color-success: #1d7a46;
+  --color-danger: #c42b1c;
+}
+
+.dark {
+  --color-canvas: #000000;
+  --color-surface: #181818;
+  --color-raised: #272727;
+  --color-ink: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-line: #313131;
+  --color-success: #4cc27e;
+  --color-danger: #ff6b5e;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+p, li, dd {
+  text-wrap: pretty;
+}
+
+/* Named text styles (landing-page-design B1) */
+@utility heading-1 { font-size: var(--text-6xl); line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+@utility heading-2 { font-size: var(--text-5xl); line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-3 { font-size: var(--text-4xl); line-height: 2.5rem; font-weight: 600; letter-spacing: -0.02em; }
+@utility heading-4 { font-size: var(--text-3xl); line-height: 2.25rem; font-weight: 600; letter-spacing: -0.015em; }
+@utility heading-5 { font-size: var(--text-2xl); line-height: 2rem; font-weight: 600; letter-spacing: -0.01em; }
+@utility title-1 { font-size: var(--text-xl); line-height: 1.75rem; font-weight: 500; }
+@utility title-2 { font-size: var(--text-lg); line-height: 1.75rem; font-weight: 500; }
+@utility title-3 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 500; }
+@utility body-1 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 600; }
+@utility body-3 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 400; }
+@utility body-5 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 500; }
+@utility body-6 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 400; }
+@utility button-md { font-size: var(--text-base); line-height: 1.5rem; font-weight: 600; }
+@utility button-sm { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 600; }
+@utility caption-1 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 500; }
+@utility caption-3 { font-size: var(--text-xs); line-height: 1rem; font-weight: 600; }
+@utility caption-5 { font-size: var(--text-xs); line-height: 1rem; font-weight: 400; }
+
+/* Hero heading: the only gradient, and only on text (B5) */
+@utility hero-gradient {
+  background-image: linear-gradient(90deg, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  .dark & {
+    background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
+  }
+}
+
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Scroll reveal: rise 32px and fade in once */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 700ms var(--ease-out-soft), transform 700ms var(--ease-out-soft);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tagline reveal: each word from muted to full ink */
+.tag-word {
+  opacity: 0.3;
+  transition: opacity 500ms var(--ease-out-soft);
+}
+.tag-word.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; transition: opacity 300ms linear; }
+  .tag-word { opacity: 1; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}
